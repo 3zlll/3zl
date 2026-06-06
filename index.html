@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AYHAM AKA 3ZL | brown & black dev</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0c0a08;
+      color: #ece6df;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    ::selection {
+      background: #8b5a2b;
+      color: #f5ede0;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #2a221c;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #e4c9a8 0%, #b87c4a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #bc9a6f;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #e2a06e;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #e4c9a8 0%, #b87c4a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      border-left: 5px solid #a55d2e;
+      padding-left: 1rem;
+      color: #f2e0c9;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.6rem;
+      color: #d9b48b;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 2rem 0 2rem;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #bc9a6f;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .highlight {
+      color: #cb7b3c;
+      font-weight: 600;
+    }
+
+    /* removed services grid, so no .grid-3 used in this version */
+    .card, .current-card {
+      background: #14110e;
+      border-radius: 28px;
+      padding: 1.8rem;
+      border: 1px solid #2a221c;
+      transition: 0.25s ease;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .card:hover, .current-card:hover {
+      border-color: #8b5a2b;
+      transform: translateY(-3px);
+      background: #191512;
+    }
+
+    .card i, .current-card i {
+      font-size: 2rem;
+      color: #b87c4a;
+      margin-bottom: 1rem;
+    }
+
+    .about-text {
+      font-size: 1rem;
+      color: #ddcfc0;
+      line-height: 1.6;
+    }
+
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tech-badge {
+      background: #1e1814;
+      padding: 0.6rem 1.3rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #e4c8aa;
+      border: 1px solid #5e3a24;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-badge i {
+      font-size: 1.1rem;
+      margin-bottom: 0;
+      color: #cb7b3c;
+    }
+
+    .tech-badge:hover {
+      background: #2b201b;
+      border-color: #b67b43;
+      transform: translateY(-2px);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .social-icon {
+      background: #1e1915;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: #d9b48b;
+      transition: 0.2s;
+      border: 1px solid #3d2d20;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      background: #8b5a2b;
+      color: #0c0a08;
+      transform: scale(1.07);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      font-size: 0.8rem;
+      color: #8c7a68;
+      border-top: 1px solid #251e18;
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 1rem; }
+      .navbar { flex-direction: column; align-items: center; }
+      .nav-links { justify-content: center; gap: 1rem; }
+      h1 { font-size: 2.2rem; }
+      h2 { font-size: 1.5rem; }
+      .tech-badge { padding: 0.5rem 1rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <nav class="navbar">
+    <div class="logo">3ZL</div>
+    <ul class="nav-links">
+      <li><a href="#home">home</a></li>
+      <li><a href="#about">about</a></li>
+      <li><a href="#current">current</a></li>
+      <li><a href="#contact">connect</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <h1><span class="gradient-text">WHO I AM </span></h1>
+    <p>coder who know <span class="highlight">HTML, Python, JS, C++, C#</span> — straight up.</p>
+  </section>
+
+  <section id="about">
+    <h2><i class="fas fa-user-astronaut"></i> about me</h2>
+    <div class="card">
+      <div class="about-text">
+        <p><strong class="highlight">AYHAM // 3ZL</strong></p>
+        <p>Developer with 2+ years of hands-on experience creating Discord bots, websites, and applications. Passionate about building stuff, solving problems, and constantly learning new technologies. Currently expanding into game development.</p>
+        <div class="tech-stack">
+          <span class="tech-badge"><i class="fab fa-python"></i> Python</span>
+          <span class="tech-badge"><i class="fab fa-js"></i> JavaScript</span>
+          <span class="tech-badge"><i class="fab fa-html5"></i> HTML</span>
+          <span class="tech-badge"><i class="fas fa-code"></i> C++</span>
+          <span class="tech-badge"><i class="fas fa-code"></i> C#</span>
+        </div>
+        <p>Got an idea, need a custom project, or want something built specifically for you? Hit me up through the contact links below.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="current">
+    <h2><i class="fas fa-fire"></i> what i'm currently on</h2>
+    <div class="grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.8rem; margin-bottom: 3rem;">
+      <div class="current-card">
+        <i class="fas fa-gamepad"></i>
+        <h3>game development</h3>
+        <p>Diving deep into game dev — working on small projects, learning Unity and C# for 2D/3D games.</p>
+      </div>
+      <div class="current-card">
+        <i class="fas fa-language"></i>
+        <h3>learning new languages</h3>
+        <p>Expanding my stack: exploring Rust and advanced C++ patterns. Also messing with shaders and low-level stuff.</p>
+      </div>
+      <div class="current-card">
+        <i class="fas fa-brain"></i>
+        <h3>building & grinding</h3>
+        <p>Applying what I learn by making small game prototypes and coding challenges every week.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2><i class="fas fa-comment-dots"></i> SLIDE INTO MY DMS FOR WORK</h2>
+    <div class="social-links">
+      <a href="https://snapchat.com/t/LLsDEwjC" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-snapchat"></i></a>
+      <a href="https://www.instagram.com/idkk._.ayham?igsh=bGV4N2R3Mnl0MWd4&utm_source=qr" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-instagram"></i></a>
+      <a href="https://discord.gg/QP7XMBVX2" target="_blank" rel="noopener noreferrer" class="social-icon"><i class="fab fa-discord"></i></a>
+    </div>
+  </section>
+
+  <div class="footer">
+    <i class="far fa-copyright"></i> 2026 AYHAM // 3ZL — built with <i class="fas fa-code"></i> 
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.nav-links a, .hero a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if (hash && hash.startsWith('#') && hash !== '#') {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
